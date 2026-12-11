@@ -144,8 +144,12 @@ export function createPageTranslator() {
 
   function replaceText(node: Text, translated: string | undefined) {
     if (!node.isConnected || translated == null) return;
-    originals.push({ node, text: node.nodeValue ?? "" });
-    node.nodeValue = translated;
+    const text = node.nodeValue ?? "";
+    originals.push({ node, text });
+    // engines trim, and the space next to an inline element separates two words
+    const start = /^\s*/.exec(text)?.[0] ?? "";
+    const end = /\s*$/.exec(text)?.[0] ?? "";
+    node.nodeValue = start + translated.trim() + end;
   }
 
   async function translateLongNode(node: Text, targetLang: string) {

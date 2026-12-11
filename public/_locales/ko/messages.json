@@ -3,16 +3,16 @@
 		"message": "메인"
 	},
 	"Translate_When": {
-		"message": "번역 표시:"
+		"message": "번역할 때"
 	},
 	"Translate_From": {
-		"message": "다음에서 번역:"
+		"message": "원문 언어"
 	},
 	"Translate_Into": {
-		"message": "다음으로 번역:"
+		"message": "번역 언어"
 	},
 	"Mouseover_Text_Type": {
-		"message": "마우스오버 텍스트 타입"
+		"message": "마우스오버 감지 단위"
 	},
 	"Translate_Into_2": {
 		"message": "두 번째 번역 언어"
@@ -86,9 +86,6 @@
 	"Server_URL": {
 		"message": "서버 URL"
 	},
-	"Browser_built_in_translator": {
-		"message": "브라우저 내장 번역기"
-	},
 	"OpenAI_compatible_LLM": {
 		"message": "OpenAI 호환 LLM"
 	},
@@ -117,7 +114,7 @@
 		"message": "키보드"
 	},
 	"Show_Tooltip_When": {
-		"message": "툴팁 표시:"
+		"message": "툴팁 표시 키"
 	},
 	"Translate_Writing_When": {
 		"message": "입력 중 글 번역 키"
@@ -144,7 +141,7 @@
 		"message": "그래픽"
 	},
 	"Tooltip_Font_Size": {
-		"message": "툴팁 폰트 크기"
+		"message": "툴팁 글꼴 크기"
 	},
 	"Tooltip_Font_Family": {
 		"message": "툴팁 글꼴"
@@ -165,7 +162,7 @@
 		"message": "툴팁 위치"
 	},
 	"Tooltip_Placement": {
-		"message": "툴팁 위치(위/아래)"
+		"message": "툴팁 방향(위/아래)"
 	},
 	"Above": {
 		"message": "위"
@@ -177,13 +174,13 @@
 		"message": "툴팁 텍스트 정렬"
 	},
 	"Tooltip_Background_Blur": {
-		"message": "툴팁 배경 Blur"
+		"message": "툴팁 배경 흐림"
 	},
 	"Mouseover_Highlight_Text": {
 		"message": "마우스오버 텍스트 강조"
 	},
 	"Tooltip_Font_Color": {
-		"message": "툴팁 폰트 색상"
+		"message": "툴팁 글꼴 색상"
 	},
 	"Tooltip_Background_Color": {
 		"message": "툴팁 배경 색상"
@@ -288,10 +285,10 @@
 		"message": "로컬 PDF 파일 번역"
 	},
 	"Ebook_Reader": {
-		"message": "Ebook 리더"
+		"message": "이북 리더"
 	},
 	"Translate_local_ebook_file": {
-		"message": "로컬 ebook 파일 번역"
+		"message": "로컬 이북 파일 번역"
 	},
 	"Source_code": {
 		"message": "소스 코드"
@@ -463,6 +460,18 @@
 	},
 	"Copy_PDF_URL": {
 		"message": "PDF URL 복사"
+	},
+	"Copy": {
+		"message": "복사"
+	},
+	"Copy_Translated_Text": {
+		"message": "번역문 복사"
+	},
+	"Copy_Source_Text": {
+		"message": "원문 복사"
+	},
+	"Search_with_the_translation": {
+		"message": "번역해서 검색"
 	},
 	"Copied": {
 		"message": "복사됨"

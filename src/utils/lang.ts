@@ -355,33 +355,24 @@ export function isLangExcluded(langExcludeList: readonly string[] | null | undef
 }
 
 const rtlLangList: readonly string[] = [
-  "ar", ///Arabic
-  "az", ///Azerbaijani
-  "bm", ///Bambara
-  "dv", ///Dhivehi
-  "doi", ///Dogri
-  "ha", ///Hausa
-  "iw", ///Hebrew
-  "kk", ///Kazakh
-  "ku", ///Kurdish
-  "ckb", ///Kurdish Sorani
-  "ky", ///Kyrgyz
-  "ml", ///Malayalam
-  "ms-Arab", ///Malay (Jawi)
-  "pa-Arab", ///Punjabi (Shahmukhi)
-  "ps", ///Pashto
-  "fa", ///Persian
-  "sd", ///Sindhi
-  "so", ///Somali
-  "su", ///Sundanese
-  "tg", ///Tajik
-  "tk", ///Turkmen
-  "ur", ///Urdu
-  "ug", ///Uyghur
-  "uz", ///Uzbek
-  "yi", ///Yiddish
-  "yo", ///Yoruba
-]; //right to left language system list
+  "ar", // Arabic
+  "bal", // Baluchi
+  "bm-Nkoo", // NKo
+  "ckb", // Kurdish (Sorani)
+  "dv", // Divehi
+  "fa", // Persian
+  "fa-AF", // Dari
+  "iw", // Hebrew
+  "ks", // Kashmiri
+  "ms-Arab", // Malay (Jawi)
+  "pa-Arab", // Punjabi (Shahmukhi)
+  "ps", // Pashto
+  "sd", // Sindhi
+  "ug", // Uyghur
+  "ur", // Urdu
+  "yi", // Yiddish
+  "he", // Hebrew, as detectors report it
+];
 
 // Uses Intl.DisplayNames (CLDR data built into the browser) with the extension
 // UI language; falls back to the curated English name when the tag is invalid

@@ -86,9 +86,6 @@
 	"Server_URL": {
 		"message": "Server URL"
 	},
-	"Browser_built_in_translator": {
-		"message": "Browser built-in translator"
-	},
 	"OpenAI_compatible_LLM": {
 		"message": "OpenAI-compatible LLM"
 	},
@@ -464,6 +461,18 @@
 	"Copy_PDF_URL": {
 		"message": "Copy PDF URL"
 	},
+	"Copy": {
+		"message": "Copy"
+	},
+	"Copy_Translated_Text": {
+		"message": "Copy Translated Text"
+	},
+	"Copy_Source_Text": {
+		"message": "Copy Source Text"
+	},
+	"Search_with_the_translation": {
+		"message": "Search with the translation"
+	},
 	"Copied": {
 		"message": "Copied"
 	},
@@ -555,7 +564,7 @@
 		"message": "Enter the password to open this PDF file"
 	},
 	"Invalid_password_try_again": {
-		"message": "Invalid password try again"
+		"message": "Wrong password. Try again."
 	},
 	"Too_many_requests": {
 		"message": "Too many requests"

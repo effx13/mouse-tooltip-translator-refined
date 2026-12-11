@@ -60,7 +60,7 @@ export const bingLangCode: Record<string, string> = {
   rw: "rw",
   gom: "gom",
   ko: "ko",
-  ku: "ku",
+  ku: "kmr",
   ckb: "ku",
   ky: "ky",
   lo: "lo",
@@ -227,7 +227,11 @@ export default defineEngine(async (text, sourceLang, targetLang) => {
     })
     .json<BingResponse>();
 
-  if (!res?.[0]) return undefined;
+  if (!res?.[0]) {
+    // a 200 with an error body: the token may be the reason
+    accessToken = undefined;
+    return undefined;
+  }
   return {
     targetText: required(res[0].translations[0], "bing translation").text,
     detectedLang: res[0].detectedLanguage.language,

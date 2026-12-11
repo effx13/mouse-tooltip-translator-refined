@@ -1,5 +1,5 @@
 const writingField =
-  'input[type="text"], input[type="search"], input:not([type]), textarea, [contenteditable], [contenteditable="true"], [role=textbox], [spellcheck]';
+  'input[type="text"], input[type="search"], input:not([type]), textarea, [role=textbox]';
 
 export const isPdfViewer = () =>
   location.protocol.endsWith("-extension:") && location.pathname === "/pdf.html";
@@ -16,10 +16,7 @@ export const isGoogleDoc = () =>
 // Chromium has Range.expand(); Firefox needs the Intl.Segmenter path
 export const hasRangeExpand = () => "expand" in Range.prototype;
 
-// Chrome used to show a web PDF as <embed type="application/pdf">; newer Chrome leaves body empty
-export const isPdfDocument = () =>
-  document.contentType === "application/pdf" ||
-  document.body?.children[0]?.getAttribute("type") === "application/pdf";
+export const isPdfDocument = () => document.contentType === "application/pdf";
 
 function isInIframe(): boolean {
   try {
@@ -29,8 +26,14 @@ function isInIframe(): boolean {
   }
 }
 
-// frames are filtered by the page that embeds them
-export const getCurrentUrl = () => (isInIframe() ? document.referrer : location.href);
+// frames are filtered by the page that embeds them; Firefox has no ancestorOrigins, and a
+// referrer can be withheld
+export function getCurrentUrl(): string {
+  if (!isInIframe()) return location.href;
+  const origins: DOMStringList | undefined = location.ancestorOrigins;
+  const top = origins?.item(origins.length - 1);
+  return top && top !== "null" ? top : document.referrer;
+}
 
 export function getActiveElement(root: Document | ShadowRoot = document): Element | null {
   const active = root.activeElement;
@@ -40,7 +43,9 @@ export function getActiveElement(root: Document | ShadowRoot = document): Elemen
 
 export function getFocusedWritingBox(): Element | null {
   const active = getActiveElement();
-  return active?.matches(writingField) ? active : null;
+  if (!active) return null;
+  const editable = active instanceof HTMLElement && active.isContentEditable;
+  return editable || active.matches(writingField) ? active : null;
 }
 
 export function getAllShadows(root: ParentNode | null = document.body): ShadowRoot[] {

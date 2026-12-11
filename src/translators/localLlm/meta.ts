@@ -8,7 +8,6 @@ export const llmProviderEndpoints: Record<string, string> = {
   grok: "https://api.x.ai/v1",
   groq: "https://api.groq.com/openai/v1",
   openrouter: "https://openrouter.ai/api/v1",
-  githubModels: "https://models.inference.ai.azure.com",
   ollama: "http://localhost:11434/v1",
   lmstudio: "http://localhost:1234/v1",
 };
@@ -21,7 +20,6 @@ const llmProviderList: Record<string, string> = {
   "Grok (xAI)": "grok",
   "Groq (free, fast Llama)": "groq",
   "OpenRouter (free models with :free suffix)": "openrouter",
-  "GitHub Models (free with GitHub token)": "githubModels",
   "Ollama (local)": "ollama",
   "LM Studio (local)": "lmstudio",
 };

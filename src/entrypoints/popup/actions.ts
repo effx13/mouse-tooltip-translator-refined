@@ -25,6 +25,8 @@ async function addActiveHost(key: "websiteExcludeList" | "websiteWhiteList"): Pr
   return host;
 }
 
+const isToolbarPopup = () => browser.extension.getViews({ type: "popup" }).includes(window);
+
 function pickJsonFile(): Promise<File | null> {
   return new Promise((resolve) => {
     const input = document.createElement("input");
@@ -47,6 +49,12 @@ export async function runAction(action: ButtonAction): Promise<string | null> {
     case "whitelistCurrentWebsite":
       return addActiveHost("websiteWhiteList");
     case "importSetting": {
+      if (import.meta.env.FIREFOX && isToolbarPopup()) {
+        // Firefox closes the popup when a file dialog opens
+        await browser.tabs.create({ url: browser.runtime.getURL("/popup.html") });
+        window.close();
+        return null;
+      }
       const file = await pickJsonFile();
       if (!file) return null;
       try {

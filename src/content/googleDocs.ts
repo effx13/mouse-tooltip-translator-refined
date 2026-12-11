@@ -11,6 +11,15 @@ export function injectGoogleDocAnnotation() {
   injectScript("/googleDocInject.js", { keepInDom: true }).catch((error) => console.log(error));
 }
 
+// Docs' hidden frame that receives the typed keys; the page's own script handles them for it
+export function isDocsKeyFrame(): boolean {
+  try {
+    return Boolean(window.frameElement?.matches(TEXT_EVENT_IFRAME));
+  } catch {
+    return false;
+  }
+}
+
 const getTextEventEditable = () =>
   document
     .querySelector<HTMLIFrameElement>(TEXT_EVENT_IFRAME)
@@ -128,7 +137,15 @@ export function pasteGoogleDoc(text: string) {
 export function dispatchPaste(target: Element, text: string) {
   const clipboardData = new DataTransfer();
   clipboardData.setData("text/plain", text);
-  const paste = new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true });
+  // Firefox fills the event from data and dataType
+  const init: ClipboardEventInit & { data: string; dataType: string } = {
+    clipboardData,
+    data: text,
+    dataType: "text/plain",
+    bubbles: true,
+    cancelable: true,
+  };
+  const paste = new ClipboardEvent("paste", init);
   Object.assign(paste, { docs_plus_: true });
   target.dispatchEvent(paste);
   clipboardData.clearData();

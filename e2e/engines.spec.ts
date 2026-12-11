@@ -29,7 +29,7 @@ test("engines reorder, enable and test against the fake LLM", async ({
   await popup.tab("ENGINES").click();
   const rows = page.locator("li[data-engine]");
   await expect(rows.first()).toHaveAttribute("data-engine", "google");
-  await expect(page.locator("li[data-engine='kakao']")).toContainText("Needs API key");
+  await expect(page.locator("li[data-engine='libreTranslate']")).toContainText("Needs setup");
 
   await page.getByRole("button", { name: "Move down: Google", exact: true }).click();
   await expect(rows.first()).toHaveAttribute("data-engine", "bing");

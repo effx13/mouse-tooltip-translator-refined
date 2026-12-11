@@ -9,23 +9,13 @@ import {
   parseDeeplApiResponse,
   toDeeplSource,
   toDeeplTarget,
-} from "@/translators/deepl/api";
+} from "@/translators/deepl";
 import { buildGoogleCloudRequest, parseGoogleCloudResponse } from "@/translators/google/api";
-import {
-  buildKakaoDetectRequest,
-  buildKakaoTranslateRequest,
-  parseKakaoDetectResponse,
-  parseKakaoTranslateResponse,
-} from "@/translators/kakao";
 import {
   buildLibreTranslateRequest,
   parseLibreTranslateResponse,
 } from "@/translators/libreTranslate";
-import {
-  buildPapagoApiRequest,
-  papagoApiUrl,
-  parsePapagoApiResponse,
-} from "@/translators/papago/api";
+import { buildPapagoApiRequest, papagoApiUrl, parsePapagoApiResponse } from "@/translators/papago";
 
 describe("DeepL API", () => {
   test("free keys go to api-free, pro keys to api", () => {
@@ -143,31 +133,6 @@ describe("Microsoft Translator", () => {
       ),
     ).toEqual({ targetText: "안녕", detectedLang: "en", transliteration: "" });
     expect(() => parseMicrosoftResponse([], "en")).toThrow("microsoft result is missing");
-  });
-});
-
-describe("Kakao i translation", () => {
-  test("requests use KakaoAK auth", () => {
-    expect(buildKakaoTranslateRequest("hi", "en", "kr", "rest")).toEqual({
-      method: "get",
-      url: "https://dapi.kakao.com/v2/translation/translate",
-      headers: { Authorization: "KakaoAK rest" },
-      searchParams: { query: "hi", src_lang: "en", target_lang: "kr" },
-    });
-    expect(buildKakaoDetectRequest("hi", "rest")).toMatchObject({
-      url: "https://dapi.kakao.com/v3/translation/language/detect",
-      searchParams: { query: "hi" },
-    });
-  });
-
-  test("responses", () => {
-    expect(parseKakaoDetectResponse({ language_info: [{ code: "jp", confidence: 0.9 }] })).toBe(
-      "jp",
-    );
-    expect(
-      parseKakaoTranslateResponse({ translated_text: [["Hello.", "Nice."], ["Bye."]] }, "kr"),
-    ).toEqual({ targetText: "Hello. Nice.\nBye.", detectedLang: "kr", transliteration: "" });
-    expect(() => parseKakaoTranslateResponse({}, "kr")).toThrow("kakao translated_text is missing");
   });
 });
 

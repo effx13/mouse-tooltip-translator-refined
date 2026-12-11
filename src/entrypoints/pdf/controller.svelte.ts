@@ -123,7 +123,12 @@ export class PdfController {
 
   // #page=N, #zoom=…, #nameddest=… like the stock viewer
   #applyHash() {
-    const hash = decodeURIComponent(location.hash.slice(1));
+    let hash = location.hash.slice(1);
+    try {
+      hash = decodeURIComponent(hash);
+    } catch {
+      // a stray "%": use it as it is
+    }
     if (hash && this.#doc) this.#linkService.setHash(hash);
   }
 

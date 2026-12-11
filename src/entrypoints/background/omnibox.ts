@@ -1,9 +1,10 @@
 import { browser } from "wxt/browser";
 import { translate } from "@/translators";
+import { t } from "@/utils/i18n";
 import { currentSettings } from "./settings";
 
 export function registerOmnibox() {
-  browser.omnibox.setDefaultSuggestion({ description: "search with translator" });
+  browser.omnibox.setDefaultSuggestion({ description: t("Search_with_the_translation") });
   browser.omnibox.onInputEntered.addListener(async (text) => {
     const settings = await currentSettings();
     const result = await translate(

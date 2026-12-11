@@ -21,7 +21,7 @@ Features
 - Translate what you type in a text field with one key
 - Translate a whole page with a shortcut
 - Built-in PDF viewer and ebook reader (EPUB, MOBI, FB2, CBZ) with the same tooltips
-- Google, Bing, DeepL, Papago, Yandex, Baidu, Kakao, LibreTranslate, the browser's built-in translator, or any OpenAI-compatible LLM
+- Google, Bing and Yandex with no setup; DeepL, Papago, LibreTranslate or any OpenAI-compatible LLM with your own key or server
 - Use your own API keys, and let engines fall back to the next one in your order
 - Per-site target language, site and language exclusions, keyboard shortcuts
 - Available in English, Korean, Japanese, Chinese, Spanish, French, German, Portuguese and Russian
@@ -43,7 +43,7 @@ The text you translate is sent only to the translation engines you enable. Setti
 - 입력창에 쓴 글을 키 하나로 번역
 - 단축키로 페이지 전체 번역
 - 같은 툴팁이 동작하는 내장 PDF 뷰어와 이북 리더(EPUB, MOBI, FB2, CBZ)
-- Google, Bing, DeepL, 파파고, Yandex, Baidu, 카카오, LibreTranslate, 브라우저 내장 번역, OpenAI 호환 LLM
+- Google, Bing, Yandex는 설정 없이 바로 사용, DeepL, 파파고, LibreTranslate, OpenAI 호환 LLM은 직접 준비한 API 키나 서버로 사용
 - 직접 발급한 API 키 사용, 정한 순서대로 다음 엔진으로 자동 전환
 - 사이트별 번역 언어, 사이트·언어 제외, 단축키
 - 영어, 한국어, 일본어, 중국어, 스페인어, 프랑스어, 독일어, 포르투갈어, 러시아어 지원
@@ -73,7 +73,7 @@ Remote code: none. All code is bundled with the extension; translation requests 
 ## Data usage (Chrome privacy practices)
 
 - Collects: website content (the text the user hovers, selects or types for translation).
-- Use: sent to the translation service the user enabled, only to produce the translation.
+- Use: sent to the translation service the user enabled, only to produce the translation. With the Wiktionary dictionary on, the hovered word also goes to Wiktionary; text typed after `/` in the address bar is searched with the default search engine.
 - Not sold, not used for anything unrelated to translation, not used for creditworthiness or lending.
 
 ## Firefox source code

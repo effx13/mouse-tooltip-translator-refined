@@ -21,8 +21,6 @@ export interface TranslateResult {
   sourceLang: string;
   targetLang: string;
   transliteration?: string;
-  // data URL from the googleWebImage engine; shown instead of the text
-  imageUrl?: string;
   // dictionary entries for a single word, one per line ("noun: a, b")
   dict?: string;
   // every engine failed; `failures` says why, in the order they were tried

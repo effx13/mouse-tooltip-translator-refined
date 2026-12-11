@@ -20,8 +20,18 @@ interface ModelEntry {
 
 const langName = (code: string) => langListOpposite[code] ?? code;
 const trimSlash = (endpoint: string) => endpoint.replace(/\/$/, "");
-const authHeaders = (apiKey: string): Record<string, string> =>
-  apiKey ? { Authorization: `Bearer ${apiKey}` } : {};
+const authHeaders = (endpoint: string, apiKey: string): Record<string, string> => ({
+  ...(apiKey && { Authorization: `Bearer ${apiKey}` }),
+  // Anthropic turns down browser requests without the opt-in, and its model list wants its own headers
+  ...(URL.parse(endpoint)?.hostname === "api.anthropic.com" && {
+    "anthropic-dangerous-direct-browser-access": "true",
+    "anthropic-version": "2023-06-01",
+    "x-api-key": apiKey,
+  }),
+});
+
+// Chrome kills a service worker whose fetch takes over 30s, which would hide the timeout
+const REQUEST_TIMEOUT = 28_000;
 
 // warn once per config, not on every hover
 let lastWarnConfigKey: string | null = null;
@@ -55,8 +65,8 @@ export default defineEngine(async (text, sourceLang, targetLang, { engineConfig 
 
   const res = await http
     .post(`${trimSlash(endpoint)}/chat/completions`, {
-      headers: { "Content-Type": "application/json", ...authHeaders(apiKey) },
-      timeout: 60000,
+      headers: { "Content-Type": "application/json", ...authHeaders(endpoint, apiKey) },
+      timeout: REQUEST_TIMEOUT,
       retry: 0,
       json: {
         model,
@@ -67,7 +77,6 @@ export default defineEngine(async (text, sourceLang, targetLang, { engineConfig 
           },
           { role: "user", content: `${instruction}\n<text>\n${text}\n</text>` },
         ],
-        temperature: 0.1,
       },
     })
     .json<ChatCompletion>();
@@ -86,7 +95,7 @@ export async function fetchLlmModels(opts: {
   if (!endpoint) throw new Error("LLM API endpoint is not set");
   const res = await http
     .get(`${trimSlash(endpoint)}/models`, {
-      headers: authHeaders(opts.apiKey),
+      headers: authHeaders(endpoint, opts.apiKey),
       timeout: 15000,
       retry: 0,
     })

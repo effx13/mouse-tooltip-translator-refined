@@ -1,22 +1,12 @@
-# python -m pip install --pre googletrans
-#  pip install "httpx>=0.27.2,<1.0"
-# pip install tqdm
 # python ./scripts/insertLocale.py
 
 import os
 import json
-from googletrans import Translator
-from tqdm import tqdm
-import time
-
-translator = Translator()
-
 
 appName = "Mouse Tooltip Translator Refined"
 appDesc = "Hover or select text to translate it in a tooltip. Also works in PDF and ebook files."
 
 localeList = ["en", "ko", "ja", "zh_CN", "zh_TW", "es", "fr", "de", "pt_BR", "ru"]
-translateLangCodeDict = {"zh_CN": "zh-CN", "zh_TW": "zh-TW"}
 i18List = [
     "MAIN",
     "Translate When",
@@ -47,7 +37,6 @@ i18List = [
     "Client ID",
     "Client Secret",
     "Server URL",
-    "Browser built in translator",
     "OpenAI compatible LLM",
     "LLM Provider",
     "LLM Api Endpoint",
@@ -173,6 +162,10 @@ i18List = [
     "Open this popup on a website to use this button",
     "Import failed",
     "Copy PDF URL",
+    "Copy",
+    "Copy Translated Text",
+    "Copy Source Text",
+    "Search with the translation",
     "Copied",
     "Copy failed",
     "Allow access to file URLs to open local PDF files",
@@ -229,35 +222,12 @@ def openJson(filePath):
 def writeJson(filePath, jsonDict):
     os.makedirs(os.path.dirname(filePath), exist_ok=True)
 
-    with open(filePath, "w", encoding="utf8") as file:
+    with open(filePath, "w", encoding="utf8", newline="\n") as file:
         json.dump(jsonDict, file, indent="\t", ensure_ascii=False)
-
-
-def getI18Chrome(text):
-    return 'chrome.i18n.getMessage("' + getI18Id(text) + '")'
 
 
 def getI18Id(text):
     return text.replace(" ", "_")
-
-
-def getTranslateLangCode(lang):
-    if lang in translateLangCodeDict:
-        return translateLangCodeDict[lang]
-    else:
-        return lang
-
-
-def translate(text, lang):
-    try:
-        time.sleep(2)
-        return translator.translate(
-            text, src="auto", dest=getTranslateLangCode(lang)
-        ).text
-    except Exception as e:
-        print(lang)
-        print(e)
-        return text
 
 
 def addBasicDescription(jsonDict, locale):
@@ -297,10 +267,5 @@ def recorderJson(jsonData):
     return newDict
 
 
-for locale in tqdm(localeList):
+for locale in localeList:
     insertI18Json(locale)
-
-
-# for item in itemList:
-#     # print(getLocaleBracket(item))
-#     print(getI18(item))

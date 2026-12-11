@@ -86,9 +86,6 @@
 	"Server_URL": {
 		"message": "服务器 URL"
 	},
-	"Browser_built_in_translator": {
-		"message": "浏览器内置翻译"
-	},
 	"OpenAI_compatible_LLM": {
 		"message": "OpenAI 兼容 LLM"
 	},
@@ -463,6 +460,18 @@
 	},
 	"Copy_PDF_URL": {
 		"message": "复制 PDF URL"
+	},
+	"Copy": {
+		"message": "复制"
+	},
+	"Copy_Translated_Text": {
+		"message": "复制译文"
+	},
+	"Copy_Source_Text": {
+		"message": "复制原文"
+	},
+	"Search_with_the_translation": {
+		"message": "翻译后搜索"
 	},
 	"Copied": {
 		"message": "已复制"

@@ -30,6 +30,31 @@ test("hovering pdf text shows the tooltip in the viewer", async ({ page, extensi
   await expect(tooltip).toHaveText(fakeTranslate(FIRST_PDF_LINE));
 });
 
+test("a web pdf opens in the viewer at the page in its url", async ({
+  page,
+  server,
+  useOfflineSettings,
+}) => {
+  await useOfflineSettings({ detectPDF: true });
+  await page.goto(`${server.origin}/sample.pdf#page=1`);
+  const frame = page.frameLocator("#mttPdfIframe");
+  await expect(frame.locator(".textLayer").first()).toContainText(FIRST_PDF_LINE);
+  expect(await page.locator("#mttPdfIframe").getAttribute("src")).toMatch(/sample\.pdf#page=1$/);
+});
+
+test("an html page that embeds a pdf is left alone", async ({
+  page,
+  server,
+  useOfflineSettings,
+}) => {
+  await useOfflineSettings({ detectPDF: true });
+  server.html =
+    "<body><object data='/sample.pdf' type='application/pdf'></object><p id='rest'>Text</p></body>";
+  await page.goto(`${server.origin}/page.html`);
+  await page.waitForTimeout(500);
+  await expect(page.locator("#rest")).toHaveText("Text");
+});
+
 test("the pdf viewer without a file shows its empty state", async ({ page, extensionId }) => {
   await openPdfViewer(page, extensionId);
   await expect(page.getByRole("button", { name: "Open File" }).last()).toBeVisible();

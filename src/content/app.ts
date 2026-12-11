@@ -2,6 +2,7 @@ import type { ContentScriptContext } from "wxt/utils/content-script-context";
 import type { TranslateResult } from "@/utils/messaging";
 import { isLangExcluded, isRedundantTranslation } from "@/utils/lang";
 import type { Settings } from "@/utils/settings";
+import { filterWord } from "@/utils/text";
 import { MouseoverDetector, type BridgedMouseEvent, type HoverResult } from "./detect/mouseover";
 import type { DetectType } from "./detect/range";
 import {
@@ -24,6 +25,9 @@ import { createWritingTranslator } from "./writing";
 
 type ActionType = "mouseover" | "select";
 
+// a longer selection (a whole page) is not sent to the engines
+const MAX_SELECTION_LENGTH = 3000;
+
 const DETECT_TYPES = ["word", "sentence", "container"] as const satisfies readonly DetectType[];
 const asDetectType = (value: string): DetectType =>
   DETECT_TYPES.find((type) => type === value) ?? "sentence";
@@ -42,6 +46,8 @@ export function createApp(ctx: ContentScriptContext, state: AppState) {
   let selectedText = "";
   let prevSelected = "";
   let stagedText: string | null = null;
+  // bumped when the tooltip is hidden or asked for again, so a late translation is dropped
+  let requestId = 0;
   let hovered: HoverResult | null = null;
   // session on/off from keyToggleEnable, per frame and not saved
   let disabled = false;
@@ -76,6 +82,7 @@ export function createApp(ctx: ContentScriptContext, state: AppState) {
       // Ctrl+A / Ctrl+F: hide until the mouse moves again
       if (e.ctrlKey && /KeyA|KeyF/.test(e.code ?? "")) {
         motion.moved = false;
+        stagedText = null;
         hideTooltip();
       }
     },
@@ -83,6 +90,7 @@ export function createApp(ctx: ContentScriptContext, state: AppState) {
   keys.rebuild();
 
   function hideTooltip() {
+    requestId++;
     tooltip.hide();
     clearHighlight();
   }
@@ -104,7 +112,7 @@ export function createApp(ctx: ContentScriptContext, state: AppState) {
     prevSelected = selectedText;
     if (text !== undefined) selectedText = text;
     // a sentence dragged over several lines (PDF especially) is translated as one
-    const selectText = selectedText.replace(/\s+/g, " ").trim();
+    const selectText = filterWord(selectedText, MAX_SELECTION_LENGTH);
     // a stationary double-click never moves the mouse, and its mousedown reset the motion
     if (selectText) motion.moved = true;
     void stageText(selectText, "select", null);
@@ -143,6 +151,7 @@ export function createApp(ctx: ContentScriptContext, state: AppState) {
     }
 
     stagedText = text;
+    const id = ++requestId;
     const s = state.settings;
     const result = await requestTranslate({
       text,
@@ -150,8 +159,7 @@ export function createApp(ctx: ContentScriptContext, state: AppState) {
       targetLang: secondary ? s.translateTarget2 : s.translateTarget,
       reverseLang: s.translateReverseTarget,
     });
-    // a newer text took over while this one was being translated
-    if (stagedText !== text || ctx.isInvalid) return;
+    if (id !== requestId || ctx.isInvalid) return;
     if (
       !result?.targetText ||
       isRedundantTranslation(text, result.targetText, result.sourceLang, result.targetLang) ||
@@ -199,6 +207,7 @@ export function createApp(ctx: ContentScriptContext, state: AppState) {
         break;
       case "keyToggleEnable":
         disabled = !disabled;
+        stagedText = null;
         hideTooltip();
         break;
       case "keySecondaryLang":
@@ -245,6 +254,7 @@ export function createApp(ctx: ContentScriptContext, state: AppState) {
     const key = mouseKey(e.button);
     if (key !== "ClickLeft" || keys.isBoundToTooltip(key)) return;
     motion.moved = false;
+    stagedText = null;
     hideTooltip();
   }
 
@@ -282,8 +292,8 @@ export function createApp(ctx: ContentScriptContext, state: AppState) {
       "focusin",
       () => {
         if (isGoogleDoc() || !getFocusedWritingBox()) return;
+        hideTooltip();
         tooltip.remove();
-        clearHighlight();
       },
       capture,
     );

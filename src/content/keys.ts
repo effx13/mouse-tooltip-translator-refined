@@ -54,6 +54,7 @@ export class KeyState {
 
   reset() {
     this.down.clear();
+    this.physicallyHeld.clear();
   }
 
   isDown(key: string | undefined) {
@@ -81,13 +82,13 @@ export class KeyState {
       clearTimeout(this.pendingCtrl);
       this.pendingCtrl = undefined;
     }
-    // opt-in: AltGr typing (@, €, ...) must not fire AltRight shortcuts
+    // AltGr typing (@, €, ...) must not fire AltRight shortcuts
     if (this.getSettings().ignoreAltGr && hasAltGraph(e)) return;
     // IME mode switches (Hangul/Process) are not shortcuts
     if (e.key === "HangulMode" || e.key === "Process") return;
     this.handlers.onKeydown(e);
     // keep a lone Alt from moving focus to the browser menu bar
-    if (e.key === "Alt") e.preventDefault();
+    if (e.key === "Alt" && this.bindings.has(e.code)) e.preventDefault();
 
     if (e.code === "ControlLeft" && this.bindings.has("ControlLeft")) {
       clearTimeout(this.pendingCtrl);

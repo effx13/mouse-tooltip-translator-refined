@@ -54,11 +54,9 @@ describe("translation cache", () => {
     const cache = makeCache();
     await cache.put("broken", { ...result("google is broken"), isBroken: true });
     await cache.put("empty", result(""));
-    await cache.put("image", { ...result(""), imageUrl: "data:image/png;base64," });
     expect(await cache.get("broken")).toBeUndefined();
     expect(await cache.get("empty")).toBeUndefined();
-    expect(await cache.get("image")).toBeDefined();
-    expect(await cache.count()).toBe(1);
+    expect(await cache.count()).toBe(0);
   });
 
   test("survives a restart through IndexedDB", async () => {

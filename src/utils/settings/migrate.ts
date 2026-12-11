@@ -7,16 +7,15 @@ import {
 
 type StoredValues = Record<string, unknown>;
 
-// the v1 fallback only kicked in for these vendors and swapped to google, bing, baidu in that order
+// the v1 fallback only kicked in for these vendors and swapped to google, then bing (and baidu, since removed)
 const legacyFallbackVendors: ReadonlySet<string> = new Set([
   "google",
   "bing",
-  "baidu",
   "papago",
   "deepl",
   "yandex",
 ]);
-const legacyFallbackEngines: readonly EngineId[] = ["google", "bing", "baidu"];
+const legacyFallbackEngines: readonly EngineId[] = ["google", "bing"];
 
 const legacyLlmKeys = {
   llmProvider: "provider",

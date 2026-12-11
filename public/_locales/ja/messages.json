@@ -86,9 +86,6 @@
 	"Server_URL": {
 		"message": "サーバーURL"
 	},
-	"Browser_built_in_translator": {
-		"message": "ブラウザ内蔵の翻訳機能"
-	},
 	"OpenAI_compatible_LLM": {
 		"message": "OpenAI互換LLM"
 	},
@@ -463,6 +460,18 @@
 	},
 	"Copy_PDF_URL": {
 		"message": "PDF の URL をコピー"
+	},
+	"Copy": {
+		"message": "コピー"
+	},
+	"Copy_Translated_Text": {
+		"message": "訳文をコピー"
+	},
+	"Copy_Source_Text": {
+		"message": "原文をコピー"
+	},
+	"Search_with_the_translation": {
+		"message": "翻訳して検索"
 	},
 	"Copied": {
 		"message": "コピーしました"

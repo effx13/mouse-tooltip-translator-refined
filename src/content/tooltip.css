@@ -127,9 +127,3 @@
 [data-animation="none"] .mtt-box {
   transition: none;
 }
-
-.mtt-image {
-  display: block;
-  width: calc(var(--mtt-width) - 20px);
-  border-radius: 3px;
-}

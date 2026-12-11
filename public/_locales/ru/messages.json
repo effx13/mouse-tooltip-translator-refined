@@ -86,9 +86,6 @@
 	"Server_URL": {
 		"message": "URL сервера"
 	},
-	"Browser_built_in_translator": {
-		"message": "Встроенный переводчик браузера"
-	},
 	"OpenAI_compatible_LLM": {
 		"message": "LLM, совместимая с OpenAI"
 	},
@@ -463,6 +460,18 @@
 	},
 	"Copy_PDF_URL": {
 		"message": "Копировать URL PDF"
+	},
+	"Copy": {
+		"message": "Копировать"
+	},
+	"Copy_Translated_Text": {
+		"message": "Копировать перевод"
+	},
+	"Copy_Source_Text": {
+		"message": "Копировать исходный текст"
+	},
+	"Search_with_the_translation": {
+		"message": "Искать по переводу"
 	},
 	"Copied": {
 		"message": "Скопировано"

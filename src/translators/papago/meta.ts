@@ -6,7 +6,7 @@ export default defineEngineMeta({
   order: 3,
   label: "Papago",
   icon: simpleIcon(siNaver),
-  setup: "optional",
+  setup: "required",
   fields: [
     { key: "clientId", i18nKey: "Client_ID", type: "text", required: true },
     { key: "clientSecret", i18nKey: "Client_Secret", type: "password", required: true },

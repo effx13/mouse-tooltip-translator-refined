@@ -23,7 +23,6 @@
   "dependencies": {
     "@floating-ui/dom": "^1.8.0",
     "@lucide/svelte": "^1.66.0",
-    "@noble/hashes": "^2.4.0",
     "@webext-core/messaging": "^4.0.1",
     "bits-ui": "^2.20.3",
     "clsx": "^2.1.1",
@@ -31,7 +30,6 @@
     "es-toolkit": "^1.53.1",
     "foliate-js": "^1.0.1",
     "ky": "^1.0.1",
-    "node-html-parser": "^9.0.6",
     "pdfjs-dist": "^6.5.438",
     "simple-icons": "^16.36.0",
     "svelte-sonner": "^1.2.2",

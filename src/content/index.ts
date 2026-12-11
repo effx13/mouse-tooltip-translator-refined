@@ -14,7 +14,7 @@ import {
   onDomReady,
 } from "./env";
 import { getEffectiveSettings, isUrlExcluded } from "./filter";
-import { injectGoogleDocAnnotation } from "./googleDocs";
+import { injectGoogleDocAnnotation, isDocsKeyFrame } from "./googleDocs";
 import { takeOverPdf } from "./pdfTakeover";
 
 export { watchSelection } from "./detect/selection";
@@ -44,6 +44,11 @@ function listenForCopy(ctx: ContentScriptContext) {
 }
 
 async function run(ctx: ContentScriptContext) {
+  if (isDocsKeyFrame()) {
+    // it has the focus, so only it can write to the clipboard
+    listenForCopy(ctx);
+    return;
+  }
   const isViewerPage = isPdfViewer() || isEbookReader();
   // Docs reads the annotation flag early, so inject before anything async
   if (isGoogleDoc()) injectGoogleDocAnnotation();

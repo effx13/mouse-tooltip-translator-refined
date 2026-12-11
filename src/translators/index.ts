@@ -45,7 +45,7 @@ async function runEngine(
 ): Promise<Attempt> {
   try {
     const result = await getEngine(engine)?.translate(text, sourceLang, targetLang, settings);
-    if (!result || (!result.targetText && !result.imageUrl)) {
+    if (!result?.targetText) {
       return { failure: { engine, kind: "empty" } };
     }
     return { result };

@@ -5,7 +5,24 @@ import { dispatchPaste, pasteGoogleDoc } from "./googleDocs";
 import { getSelectionText } from "./detect/selection";
 import { requestTranslate } from "./translate";
 
-const hasSelection = () => window.getSelection()?.type !== "Caret";
+// Firefox keeps the selection of a text control out of window.getSelection()
+function getTextControl(): HTMLInputElement | HTMLTextAreaElement | null {
+  const el = getActiveElement();
+  return el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement ? el : null;
+}
+
+function getSelected(): string {
+  const control = getTextControl();
+  if (!control) return getSelectionText();
+  return control.value.slice(control.selectionStart ?? 0, control.selectionEnd ?? 0);
+}
+
+function hasSelection() {
+  const control = getTextControl();
+  return control
+    ? control.selectionStart !== control.selectionEnd
+    : window.getSelection()?.type !== "Caret";
+}
 
 // blur + refocus commits a pending IME composition so the last character is not lost
 async function finishImeComposition() {
@@ -22,10 +39,10 @@ async function finishImeComposition() {
 }
 
 async function getWritingText() {
-  const selected = getSelectionText();
+  const selected = getSelected();
   if (hasSelection() && selected.length > 1) return selected;
   document.execCommand("selectAll", false);
-  const text = getSelectionText();
+  const text = getSelected();
   await finishImeComposition();
   return text;
 }

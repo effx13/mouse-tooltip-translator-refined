@@ -21,14 +21,6 @@ function buildDict(dict: string, targetLang: string) {
   return wrapper;
 }
 
-function buildImage(src: string) {
-  const img = document.createElement("img");
-  img.className = "mtt-image";
-  img.src = src;
-  img.alt = "";
-  return img;
-}
-
 // the leading newline breaks the line under white-space: pre-line
 const infoLine = (tag: string, text: string | undefined, dirLang: string | null = null) =>
   text ? [el(tag, `\n${text}`, dirLang)] : [];
@@ -43,10 +35,9 @@ export function buildTooltipContent(
   result: TranslateResult,
   settings: Settings,
 ): Node[] {
-  const { targetText, sourceLang, targetLang, transliteration, dict, imageUrl } = result;
-  const main = imageUrl
-    ? buildImage(imageUrl)
-    : settings.tooltipWordDictionary && dict
+  const { targetText, sourceLang, targetLang, transliteration, dict } = result;
+  const main =
+    settings.tooltipWordDictionary && dict
       ? buildDict(dict, targetLang)
       : el("span", targetText, targetLang);
   const langName = settings.tooltipInfoSourceLanguage

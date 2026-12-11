@@ -11,7 +11,16 @@ export default defineConfig({
 
   manifest: ({ browser, manifestVersion }) => {
     const firefox = browser === "firefox";
-    const csp = "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'";
+    const csp = [
+      "script-src 'self' 'wasm-unsafe-eval'",
+      "object-src 'none'",
+      // an ebook or a PDF may not load anything from the network
+      "style-src 'self' 'unsafe-inline' blob: data:",
+      "img-src 'self' blob: data:",
+      "font-src 'self' blob: data:",
+      "media-src 'self' blob: data:",
+      "frame-src 'self' blob: data:",
+    ].join("; ");
     return {
       name: "__MSG_appName__",
       description: "__MSG_appDesc__",
@@ -38,11 +47,11 @@ export default defineConfig({
       commands: {
         "copy-translated-text": {
           suggested_key: { default: "Ctrl+Shift+6" },
-          description: "Copy Translated Text",
+          description: "__MSG_Copy_Translated_Text__",
         },
         "copy-source-text": {
           suggested_key: { default: "Ctrl+Shift+7" },
-          description: "Copy Source Text",
+          description: "__MSG_Copy_Source_Text__",
         },
       },
       omnibox: { keyword: "/" },

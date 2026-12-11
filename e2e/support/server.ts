@@ -1,4 +1,5 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import { setTimeout as sleep } from "node:timers/promises";
 import { articleHtml, buildEpub, buildPdf, fakeTranslate } from "./content.ts";
 
 export interface FixtureServer {
@@ -6,6 +7,10 @@ export interface FixtureServer {
   llmEndpoint: string;
   // source texts the fake LLM was asked to translate, in order
   translated: string[];
+  // how long the fake LLM takes to answer
+  delayMs: number;
+  // body of /page.html
+  html: string;
   close: () => Promise<void>;
 }
 
@@ -47,6 +52,7 @@ export async function startFixtureServer(): Promise<FixtureServer> {
     if (req.method === "POST" && pathname === "/v1/chat/completions") {
       const text = sourceText(await readJson(req));
       translated.push(text);
+      await sleep(fixture.delayMs);
       const content = `en\t${fakeTranslate(text)}`;
       return send(
         res,
@@ -58,6 +64,7 @@ export async function startFixtureServer(): Promise<FixtureServer> {
     if (pathname === "/" || pathname === "/article.html") {
       return send(res, 200, "text/html; charset=utf-8", articleHtml());
     }
+    if (pathname === "/page.html") return send(res, 200, "text/html; charset=utf-8", fixture.html);
     if (pathname === "/sample.pdf") return send(res, 200, "application/pdf", pdf);
     if (pathname === "/sample.epub") return send(res, 200, "application/epub+zip", epub);
     return send(res, 404, "text/plain", "not found");
@@ -68,16 +75,19 @@ export async function startFixtureServer(): Promise<FixtureServer> {
   if (!address || typeof address === "string") throw new Error("fixture server has no port");
   const { port } = address;
   const origin = `http://127.0.0.1:${port}`;
-  return {
+  const fixture: FixtureServer = {
     origin,
     llmEndpoint: `${origin}/v1`,
     translated,
+    delayMs: 0,
+    html: "",
     close: () =>
       new Promise((resolve) => {
         server.closeAllConnections();
         server.close(() => resolve());
       }),
   };
+  return fixture;
 }
 
 // settings that route every translation to the fake server

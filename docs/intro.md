@@ -16,7 +16,7 @@ Select a word or a phrase to translate exactly that.
 
 ## Typing
 
-Press <kbd>Right Alt</kbd> in a text field to replace what you typed with its translation (into the *Writing language*). <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it. If Right Alt switches your keyboard layout, pick another key under Settings → Keyboard.
+Press <kbd>Right Alt</kbd> in a text field to replace what you typed with its translation (into the *Writing language*). <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it. If Right Alt is AltGr on your keyboard or switches its layout, pick another key under Settings → Keyboard.
 
 ## Address bar
 
@@ -28,7 +28,7 @@ Web PDFs open in the built-in viewer, so the tooltip works there too. You can tu
 
 ![PDF viewer](screenshots/pdf-viewer.png)
 
-Local PDF files need file access: open the extension's details page and turn on *Allow access to file URLs*. You can also drag a file onto the viewer.
+To open local PDF files in Chrome or Edge, go to the extension's details page and turn on *Allow access to file URLs*. In any browser, including Firefox, you can open the PDF viewer from the menu in the settings window and drag a file onto it.
 
 Ebooks (EPUB, MOBI, FB2, CBZ) open in the reader from the menu in the settings window.
 
@@ -36,7 +36,7 @@ Ebooks (EPUB, MOBI, FB2, CBZ) open in the reader from the menu in the settings w
 
 ## Shortcuts
 
-Keys are set under Settings → Keyboard. Browser-level shortcuts, like copying the last translation (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>6</kbd>), are changed at `chrome://extensions/shortcuts`.
+Keys are set under Settings → Keyboard. Browser-level shortcuts, like copying the last translation (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>6</kbd>), are changed at `chrome://extensions/shortcuts`, or in Firefox from the gear menu of the add-ons page.
 
 ## Known limits
 

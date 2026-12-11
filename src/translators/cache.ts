@@ -27,8 +27,7 @@ export interface TranslationCache {
 const STORE = "entries";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-const isCacheable = (result: TranslateResult) =>
-  !result.isBroken && Boolean(result.targetText || result.imageUrl);
+const isCacheable = (result: TranslateResult) => !result.isBroken && Boolean(result.targetText);
 
 const promisify = <T>(request: IDBRequest<T>) =>
   new Promise<T>((resolve, reject) => {

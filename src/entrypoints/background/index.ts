@@ -12,7 +12,10 @@ export default defineBackground({
   // classic script: Firefox MV2 background page / Chrome MV3 service worker
   main() {
     trackSettings();
-    onMessage("translate", async ({ data }) => translate(data, await currentSettings()));
+    onMessage("translate", async ({ data, sender }) =>
+      // nothing from a private window is written to disk
+      translate(sender.tab?.incognito ? { ...data, cache: false } : data, await currentSettings()),
+    );
     onMessage("translationCache", async ({ data }) => {
       if (data === "clear") await translationCache.clear();
       return translationCache.count();

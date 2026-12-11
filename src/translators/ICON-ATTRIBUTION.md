@@ -5,12 +5,8 @@ Most engine icons come from the [`simple-icons`](https://simpleicons.org) npm pa
 | Engine | Icon |
 | --- | --- |
 | google, googleGTX, googleV2 | simple-icons `siGoogletranslate` |
-| googleWeb, googleWebImage | simple-icons `siGoogle` |
 | deepl | simple-icons `siDeepl` |
 | papago | simple-icons `siNaver` (no Papago logo in simple-icons or on Wikimedia Commons) |
-| baidu | simple-icons `siBaidu` |
-| browserAPI | simple-icons `siGooglechrome` |
-| kakao | simple-icons `siKakaotalk` |
 | libreTranslate | simple-icons `siLibretranslate` |
 | localLlm | letter tile "AI" (a generic OpenAI-compatible endpoint has no single brand) |
 

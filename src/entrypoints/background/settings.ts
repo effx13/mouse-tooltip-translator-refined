@@ -20,6 +20,3 @@ export function trackSettings() {
 }
 
 export const currentSettings = async (): Promise<Settings> => current ?? load();
-
-// for listeners that must answer synchronously (blocking webRequest)
-export const peekSettings = () => current;

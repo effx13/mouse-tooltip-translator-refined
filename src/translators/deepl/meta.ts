@@ -6,7 +6,7 @@ export default defineEngineMeta({
   order: 2,
   label: "DeepL",
   icon: simpleIcon(siDeepl),
-  setup: "optional",
+  setup: "required",
   fields: [apiKeyField(true, "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx:fx")],
   docsUrl: "https://www.deepl.com/your-account/keys",
 });

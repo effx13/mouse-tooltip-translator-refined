@@ -20,6 +20,8 @@
   const dir = document.documentElement.dir === "rtl" ? "rtl" : "ltr";
 
   let focused = $state(false);
+  // the alpha being dragged: saved once the thumb is let go
+  let dragged = $state<number | null>(null);
   let draft = $state("");
   $effect(() => {
     if (!focused) draft = value;
@@ -37,7 +39,7 @@
   <div class="flex items-center gap-3">
     <span
       class="swatch relative size-9 shrink-0 overflow-hidden rounded-md border shadow-xs"
-      style:--swatch={value}
+      style:--swatch={dragged === null ? value : compose(rgb, dragged)}
     >
       <input
         type="color"
@@ -71,11 +73,15 @@
       step={1}
       {dir}
       aria-label="{label} {t('Alpha')}"
-      value={alpha}
-      onValueChange={(next) => onchange(compose(rgb, next))}
+      value={dragged ?? alpha}
+      onValueChange={(next) => (dragged = next)}
+      onValueCommit={(next) => {
+        dragged = null;
+        onchange(compose(rgb, next));
+      }}
     />
     <span class="w-10 shrink-0 text-end text-xs text-muted-foreground tabular-nums">
-      {Math.round((alpha / 255) * 100)}%
+      {Math.round(((dragged ?? alpha) / 255) * 100)}%
     </span>
   </div>
 </div>

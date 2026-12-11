@@ -12,7 +12,7 @@ describe("migrateSettingsV2", () => {
     const migrated = migrate({ translatorVendor: "deepl", tooltipFontSize: 20 });
     expect(migrated).not.toHaveProperty("translatorVendor");
     expect(migrated.tooltipFontSize).toBe(20);
-    expect(enabledIds(migrated.translatorEngines)).toEqual(["deepl", "google", "bing", "baidu"]);
+    expect(enabledIds(migrated.translatorEngines)).toEqual(["deepl", "google", "bing"]);
     expect(migrated.translatorEngines).toHaveLength(defaultEngineList().length);
   });
 
@@ -32,12 +32,11 @@ describe("migrateSettingsV2", () => {
     expect(enabledIds(migrate({ fallbackTranslatorEngine: true }).translatorEngines)).toEqual([
       "google",
       "bing",
-      "baidu",
     ]);
   });
 
   // v1 never fell back from these, so enabling google would send their text somewhere new
-  test.each(["localLlm", "browserAPI", "googleGTX"])("%s had no fallback", (vendor) => {
+  test.each(["localLlm", "libreTranslate", "googleGTX"])("%s had no fallback", (vendor) => {
     expect(enabledIds(legacyEngineList(vendor, true))).toEqual([vendor]);
   });
 
@@ -91,7 +90,7 @@ describe("local:settings storage migration", () => {
     // the storage item (and its migration) is created on the first read
     const { getSettings } = await import(".");
     const settings = await getSettings();
-    expect(enabledIds(settings.translatorEngines)).toEqual(["papago", "google", "bing", "baidu"]);
+    expect(enabledIds(settings.translatorEngines)).toEqual(["papago", "google", "bing"]);
     expect(settings.engineConfig).toEqual({ localLlm: { model: "m" } });
     expect(settings.tooltipWidth).toBe(300);
 
@@ -109,7 +108,6 @@ describe("local:settings storage migration", () => {
       "yandex",
       "google",
       "bing",
-      "baidu",
     ]);
   });
 });

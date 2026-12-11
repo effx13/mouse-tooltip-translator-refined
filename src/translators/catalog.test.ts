@@ -77,7 +77,7 @@ describe("engine list", () => {
 
   test("normalizing config keeps string fields of known engines", () => {
     expect(
-      normalizeEngineConfig({ deepl: { apiKey: "k", n: 1 }, nope: { apiKey: "x" }, kakao: [] }),
+      normalizeEngineConfig({ deepl: { apiKey: "k", n: 1 }, nope: { apiKey: "x" }, bing: [] }),
     ).toEqual({ deepl: { apiKey: "k" } });
     expect(normalizeEngineConfig(null)).toEqual({});
   });
@@ -87,12 +87,11 @@ describe("engine status", () => {
   test.each([
     ["google", {}, "ready"],
     ["google", { google: { apiKey: "AIza" } }, "usesApiKey"],
-    ["papago", { papago: { clientId: "id" } }, "ready"],
-    ["papago", { papago: { clientId: "id", clientSecret: "s" } }, "usesApiKey"],
-    ["kakao", {}, "needsApiKey"],
-    ["kakao", { kakao: { apiKey: " " } }, "needsApiKey"],
-    ["kakao", { kakao: { apiKey: "k" } }, "ready"],
+    ["papago", { papago: { clientId: "id" } }, "needsSetup"],
+    ["papago", { papago: { clientId: "id", clientSecret: "s" } }, "ready"],
+    ["deepl", {}, "needsApiKey"],
     ["libreTranslate", {}, "needsSetup"],
+    ["libreTranslate", { libreTranslate: { url: " " } }, "needsSetup"],
     ["libreTranslate", { libreTranslate: { url: "http://lt" } }, "ready"],
     ["localLlm", { localLlm: { endpoint: "http://x/v1" } }, "needsSetup"],
     ["localLlm", { localLlm: { endpoint: "http://x/v1", model: "m" } }, "ready"],
@@ -101,7 +100,7 @@ describe("engine status", () => {
   });
 
   test("only optional-key engines switch to the API", () => {
-    expect(usesApiKey({ deepl: { apiKey: "k" } }, "deepl")).toBe(true);
-    expect(usesApiKey({ kakao: { apiKey: "k" } }, "kakao")).toBe(false);
+    expect(usesApiKey({ google: { apiKey: "k" } }, "google")).toBe(true);
+    expect(usesApiKey({ libreTranslate: { url: "http://lt" } }, "libreTranslate")).toBe(false);
   });
 });

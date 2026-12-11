@@ -25,7 +25,7 @@ const { calls, record } = vi.hoisted(() => {
 
 vi.mock("@/translators/registry", () => {
   const engines: Record<string, Engine> = Object.fromEntries(
-    ["deepl", "google", "bing", "baidu", "kakao"].map((name) => [
+    ["deepl", "google", "bing", "yandex", "libreTranslate"].map((name) => [
       name,
       { translate: record(name) },
     ]),
@@ -38,6 +38,7 @@ const { translate } = await import("@/translators");
 const withEngines = (ids: string[], patch: Partial<Settings> = {}): Settings => ({
   ...defaultSettings(),
   translatorEngines: ids.map((id) => ({ id, enabled: true })),
+  engineConfig: { deepl: { apiKey: "key" } },
   translationCache: false,
   tooltipWordDictionary: false,
   ...patch,
@@ -63,9 +64,9 @@ describe("engine order", () => {
   test("a rate-limited engine falls through to the next one, and the reason is kept", async () => {
     const result = await translate(
       request({ text: "busy", targetLang: "it" }),
-      withEngines(["google", "baidu"]),
+      withEngines(["google", "yandex"]),
     );
-    expect(engineOf(result)).toBe("baidu");
+    expect(engineOf(result)).toBe("yandex");
 
     const alone = await translate(
       request({ text: "busy", targetLang: "it" }),
@@ -80,31 +81,31 @@ describe("engine order", () => {
   test("enabled engines are tried top to bottom and the first answer wins", async () => {
     const result = await translate(
       request({ text: "a" }),
-      withEngines(["bing", "google", "baidu"]),
+      withEngines(["bing", "google", "yandex"]),
     );
     expect(engineOf(result)).toBe("google");
     expect(calls).toEqual(["bing:auto->es", "google:auto->es"]);
   });
 
   test("disabled engines and engines missing their required setup are skipped", async () => {
-    const settings = withEngines(["kakao", "baidu"], {
+    const settings = withEngines(["libreTranslate", "yandex"], {
       translatorEngines: [
         { id: "google", enabled: false },
-        { id: "kakao", enabled: true },
-        { id: "baidu", enabled: true },
+        { id: "libreTranslate", enabled: true },
+        { id: "yandex", enabled: true },
       ],
     });
     const result = await translate(request({ text: "b" }), settings);
-    expect(engineOf(result)).toBe("baidu");
-    expect(calls).toEqual(["baidu:auto->es"]);
+    expect(engineOf(result)).toBe("yandex");
+    expect(calls).toEqual(["yandex:auto->es"]);
 
     calls.length = 0;
-    const configured = { ...settings, engineConfig: { kakao: { apiKey: "key" } } };
-    expect(engineOf(await translate(request({ text: "c" }), configured))).toBe("kakao");
+    const configured = { ...settings, engineConfig: { libreTranslate: { url: "http://lt" } } };
+    expect(engineOf(await translate(request({ text: "c" }), configured))).toBe("libreTranslate");
   });
 
   test("nothing usable is reported as broken without a request", async () => {
-    const result = await translate(request({ text: "d" }), withEngines(["kakao"]));
+    const result = await translate(request({ text: "d" }), withEngines(["libreTranslate"]));
     expect(result).toMatchObject({ isBroken: true, failures: [] });
     expect(calls).toEqual([]);
   });
@@ -113,10 +114,10 @@ describe("engine order", () => {
   test("the request engine goes first, then the configured order", async () => {
     const result = await translate(
       request({ text: "e", engine: "bing", targetLang: "de" }),
-      withEngines(["baidu", "google"]),
+      withEngines(["yandex", "google"]),
     );
-    expect(engineOf(result)).toBe("baidu");
-    expect(calls).toEqual(["bing:auto->de", "baidu:auto->de"]);
+    expect(engineOf(result)).toBe("yandex");
+    expect(calls).toEqual(["bing:auto->de", "yandex:auto->de"]);
   });
 
   test("noFallback uses exactly one engine and reports its error", async () => {

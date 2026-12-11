@@ -86,9 +86,6 @@
 	"Server_URL": {
 		"message": "Server-URL"
 	},
-	"Browser_built_in_translator": {
-		"message": "Integrierter Browser-Übersetzer"
-	},
 	"OpenAI_compatible_LLM": {
 		"message": "OpenAI-kompatibles LLM"
 	},
@@ -463,6 +460,18 @@
 	},
 	"Copy_PDF_URL": {
 		"message": "PDF-URL kopieren"
+	},
+	"Copy": {
+		"message": "Kopieren"
+	},
+	"Copy_Translated_Text": {
+		"message": "Übersetzung kopieren"
+	},
+	"Copy_Source_Text": {
+		"message": "Originaltext kopieren"
+	},
+	"Search_with_the_translation": {
+		"message": "Mit der Übersetzung suchen"
 	},
 	"Copied": {
 		"message": "Kopiert"

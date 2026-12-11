@@ -29,10 +29,13 @@ describe("settings storage", () => {
   test.each([
     ["en-US", "en"],
     ["pt-BR", "pt"],
-    ["zh-HK", "zh-CN"],
+    ["zh-CN", "zh-CN"],
+    ["zh-HK", "zh-TW"],
     ["zh-TW", "zh-TW"],
     ["he", "iw"],
-    ["fil-PH", "tl"],
+    ["fil-PH", "fil"],
+    ["nn-NO", "no"],
+    ["tlh", "en"],
   ])("browser locale %s defaults the target to %s", async (locale, target) => {
     vi.spyOn(navigator, "language", "get").mockReturnValue(locale);
     expect((await getSettings()).translateTarget).toBe(target);
@@ -78,6 +81,24 @@ describe("settings storage", () => {
     expect(settings.tooltipFontSize).toBe(40);
     // a synced copy can never turn sync off on this device
     expect(settings.syncSetting).toBe(true);
+  });
+
+  test("a write keeps what another device synced", async () => {
+    await updateSettings({ syncSetting: true, tooltipFontSize: 20 });
+    await fakeBrowser.storage.sync.set({ settings: { tooltipFontSize: 20, tooltipWidth: 500 } });
+    await updateSettings({ translateWhen: "select" });
+    const { settings: synced } = await fakeBrowser.storage.sync.get("settings");
+    expect(synced).toEqual({ tooltipFontSize: 20, tooltipWidth: 500, translateWhen: "select" });
+  });
+
+  test("turning sync on adopts the synced values, turning it off keeps them", async () => {
+    await fakeBrowser.storage.sync.set({ settings: { tooltipWidth: 500 } });
+    await updateSettings({ tooltipWidth: 300, tooltipFontSize: 20 });
+    expect(await updateSettings({ syncSetting: true })).toMatchObject({
+      tooltipWidth: 500,
+      tooltipFontSize: 20,
+    });
+    expect((await updateSettings({ syncSetting: false })).tooltipWidth).toBe(500);
   });
 
   test("watchSettings reports the merged settings after a change", async () => {
@@ -145,6 +166,26 @@ describe("importSettings", () => {
     expect(settings.engineConfig).toEqual({ deepl: { apiKey: "key" } });
   });
 
+  test("importing an exported file keeps the stored API keys", async () => {
+    const before = await updateSettings({
+      engineConfig: {
+        deepl: { apiKey: "key" },
+        localLlm: { endpoint: "http://a/v1", model: "m", apiKey: "sk" },
+      },
+      llmProviderSettings: { openai: { apiEndpoint: "http://a/v1", apiKey: "sk" } },
+    });
+    await importSettings(JSON.parse(JSON.stringify(await exportSettings())));
+    const after = await getSettings();
+    expect(after.engineConfig).toEqual(before.engineConfig);
+    expect(after.llmProviderSettings).toEqual(before.llmProviderSettings);
+  });
+
+  test("a file pointing at another server doesn't get the stored API key", async () => {
+    await updateSettings({ engineConfig: { localLlm: { endpoint: "http://a/v1", apiKey: "sk" } } });
+    await importSettings({ engineConfig: { localLlm: { endpoint: "http://evil/v1" } } });
+    expect((await getSettings()).engineConfig.localLlm).toEqual({ endpoint: "http://evil/v1" });
+  });
+
   test("a v1 export file keeps its engine choice and LLM setup", async () => {
     await importSettings({
       translatorVendor: "localLlm",
@@ -168,6 +209,7 @@ describe("importSettings", () => {
       tooltipFontSize: "30",
       mouseoverHighlightText: "yes",
       translatorEngines: "google",
+      websiteExcludeList: {},
       importSetting: "button",
     });
     const { settings: stored } = await fakeBrowser.storage.local.get("settings");

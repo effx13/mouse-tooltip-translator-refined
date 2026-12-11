@@ -17,18 +17,14 @@ export async function checkLocalFileAccess(url: string): Promise<boolean> {
   }
   if (await browser.extension.isAllowedFileSchemeAccess()) return true;
   alert(t("Allow_access_to_file_URLs_to_open_local_PDF_files"));
-  try {
-    await browser.tabs.create({ url: `chrome://extensions/?id=${browser.runtime.id}` });
-  } catch (error) {
-    // Firefox has no chrome:// pages
-    console.log(error);
-  }
+  await browser.tabs.create({ url: `chrome://extensions/?id=${browser.runtime.id}` });
   return false;
 }
 
-// the page embedding the viewer (src/content/pdfTakeover.ts) retries with a blob url
+// the page embedding the viewer (src/content/pdfTakeover.ts) retries with a blob url; only a page
+// of the file's own origin hears whether it could be loaded
 export function reportLoadError() {
-  const message = { type: "pdfErrorLoadDocument" };
-  window.postMessage(message, "*");
-  if (window.parent !== window) window.parent.postMessage(message, "*");
+  const origin = URL.parse(fileParam())?.origin;
+  if (window.parent === window || !origin || origin === "null") return;
+  window.parent.postMessage({ type: "pdfErrorLoadDocument" }, origin);
 }

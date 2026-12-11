@@ -210,7 +210,7 @@ export const settingSchema = {
   // On: AltGr (Ctrl+AltRight with getModifierState("AltGraph")) counts as typing,
   // so it never fires an AltRight-bound shortcut. Off: AltGr is a normal key.
   ignoreAltGr: {
-    default: false,
+    default: true,
     i18nKey: "Ignore_AltGr_Modifier",
     optionType: "toggle",
     settingTab: "keyboard",
