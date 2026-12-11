@@ -30,6 +30,14 @@ type MatchesCount = { current: number; total: number };
 // a large PDF can take a while to hand over to the download manager
 const DOWNLOAD_URL_LIFETIME_MS = 60_000;
 
+async function getInfo(doc: PDFDocumentProxy): Promise<Record<string, unknown>> {
+  try {
+    return { ...(await doc.getMetadata()).info };
+  } catch {
+    return {};
+  }
+}
+
 export class PdfController {
   status = $state<"empty" | "loading" | "ready" | "error">("empty");
   progress = $state(0);
@@ -54,6 +62,7 @@ export class PdfController {
   });
   #viewer: PDFViewer;
   #container: HTMLDivElement;
+  #pages: HTMLDivElement;
   #task: PDFDocumentLoadingTask | null = null;
   #doc: PDFDocumentProxy | null = null;
   #filename = "document.pdf";
@@ -62,6 +71,7 @@ export class PdfController {
 
   constructor(container: HTMLDivElement, viewer: HTMLDivElement, onLoadError: () => void) {
     this.#container = container;
+    this.#pages = viewer;
     this.#onLoadError = onLoadError;
     this.#viewer = new PDFViewer({
       container,
@@ -161,8 +171,13 @@ export class PdfController {
 
     try {
       const doc = await task.promise;
+      const info = await getInfo(doc);
       if (task !== this.#task) return;
       this.#doc = doc;
+      // pdf.js sizes the text layer with the fonts of the document's language, not the UI's
+      this.#pages.lang = typeof info.Language === "string" ? info.Language : "";
+      document.title =
+        typeof info.Title === "string" && info.Title.trim() ? info.Title : this.#filename;
       this.pagesCount = doc.numPages;
       this.pageNumber = 1;
       this.#viewer.setDocument(doc);
@@ -170,22 +185,11 @@ export class PdfController {
       this.#findController.setDocument(doc);
       this.status = "ready";
       this.#container.focus();
-      void this.#loadTitle(doc);
     } catch (error) {
       if (task !== this.#task) return;
       console.log(error);
       this.status = "error";
       if (!cancelled) this.#onLoadError();
-    }
-  }
-
-  async #loadTitle(doc: PDFDocumentProxy) {
-    try {
-      const { info } = await doc.getMetadata();
-      const title = "Title" in info ? info.Title : undefined;
-      document.title = typeof title === "string" && title.trim() ? title : this.#filename;
-    } catch {
-      document.title = this.#filename;
     }
   }
 

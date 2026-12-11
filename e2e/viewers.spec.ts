@@ -30,6 +30,24 @@ test("hovering pdf text shows the tooltip in the viewer", async ({ page, extensi
   await expect(tooltip).toHaveText(fakeTranslate(FIRST_PDF_LINE));
 });
 
+test("pdf text lines up with the page whatever the UI language", async ({
+  page,
+  extensionId,
+  server,
+  useOfflineSettings,
+}) => {
+  const widths: number[] = [];
+  for (const uiLanguage of ["en", "ko"]) {
+    await useOfflineSettings({ uiLanguage });
+    await openPdfViewer(page, extensionId, `${server.origin}/sample.pdf`);
+    await expect(page.locator("html")).toHaveAttribute("lang", uiLanguage);
+    const line = page.locator(".textLayer span", { hasText: "works in PDF" }).first();
+    widths.push((await line.boundingBox())?.width ?? 0);
+  }
+  expect(widths[0]).toBeGreaterThan(0);
+  expect(widths[1]).toBeCloseTo(widths[0] ?? 0, 0);
+});
+
 test("a web pdf opens in the viewer at the page in its url", async ({
   page,
   server,
