@@ -167,18 +167,32 @@ function buildZip(files: readonly { name: string; data: string }[]): Buffer {
   return Buffer.concat([...locals, ...centrals, end]);
 }
 
-export function buildEpub(): Buffer {
+export interface Book {
+  lang: string;
+  title: string;
+  chapter: string;
+  paragraphs: readonly string[];
+}
+
+const sampleBook: Book = {
+  lang: "en",
+  title: EPUB_TITLE,
+  chapter: "Chapter 1: Arriving Slowly",
+  paragraphs: EPUB_PARAGRAPHS,
+};
+
+export function buildEpub({ lang, title, chapter: heading, paragraphs } = sampleBook): Buffer {
   const chapter = `<?xml version="1.0" encoding="utf-8"?>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en"><head><title>Chapter 1</title></head>
-<body><h1>Chapter 1: Arriving Slowly</h1>${EPUB_PARAGRAPHS.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}</body></html>`;
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="${lang}"><head><title>${escapeHtml(heading)}</title></head>
+<body><h1>${escapeHtml(heading)}</h1>${paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}</body></html>`;
   const nav = `<?xml version="1.0" encoding="utf-8"?>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>Contents</title></head>
-<body><nav epub:type="toc"><ol><li><a href="chapter1.xhtml">Chapter 1: Arriving Slowly</a></li></ol></nav></body></html>`;
+<body><nav epub:type="toc"><ol><li><a href="chapter1.xhtml">${escapeHtml(heading)}</a></li></ol></nav></body></html>`;
   const opf = `<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
 <dc:identifier id="id">urn:uuid:9b1c7c52-6a7e-4b52-9a3e-0e7f1a2b3c4d</dc:identifier>
-<dc:title>${escapeHtml(EPUB_TITLE)}</dc:title><dc:language>en</dc:language>
+<dc:title>${escapeHtml(title)}</dc:title><dc:language>${lang}</dc:language>
 <meta property="dcterms:modified">2026-01-01T00:00:00Z</meta>
 </metadata>
 <manifest>

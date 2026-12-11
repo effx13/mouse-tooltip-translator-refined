@@ -1,6 +1,15 @@
 # Store listing
 
-Text for the Chrome Web Store, Edge Add-ons and Firefox Add-ons. Screenshots are in [screenshots/](screenshots) (1280×800).
+Text for the Chrome Web Store, Edge Add-ons and Firefox Add-ons. Images are in [store/](store), generated with `pnpm store-images`.
+
+## Images
+
+| Store field | File |
+| --- | --- |
+| Chrome: localized screenshots (Korean) | [store/ko/](store/ko) |
+| Chrome: global screenshots, and Firefox and Edge screenshots | [store/en/](store/en) |
+| Chrome and Edge: small promotional tile (440×280) | [store/promo-440x280.png](store/promo-440x280.png) |
+| Edge: store logo (300×300) | [store/logo-300x300.png](store/logo-300x300.png) |
 
 ## Name
 

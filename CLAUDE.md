@@ -44,7 +44,7 @@ pnpm typecheck        # svelte-check (TS 포함)
 - `public/`: `_locales`만 있다(en, ko, ja, zh_CN, zh_TW, es, fr, de, pt_BR, ru 10개). 서드파티 코드는 저장소에 복사하지 않고 npm 패키지로 쓴다.
 - `src/assets/icon.svg`: 확장 아이콘 원본. `@wxt-dev/auto-icons`가 빌드 때 `icons/<size>.png`를 만든다.
 - `docs/`: `intro.md`(설치 시 열리는 사용법), `privacy.md`, `releasing.md`(배포 절차), `store-listing.md`(스토어 문구), `screenshots/`(`pnpm screenshots`로 생성).
-- `scripts/`: `insertLocale.py`(로케일 키 관리, 확장 이름/설명 `appName`/`appDesc` 포함), `screenshots.ts`.
+- `scripts/`: `insertLocale.py`(로케일 키 관리, 확장 이름/설명 `appName`/`appDesc` 포함), `screenshots.ts`, `storeImages.ts`(스토어 이미지 `docs/store/`, 문구와 예문은 `storeContent.ts`, `pnpm store-images`).
 
 ## 테스트
 - 단위 테스트는 대상 파일 옆에 `src/**/*.test.ts`로 둔다(vitest `include`가 이 패턴만 읽는다). 확장 API는 `wxt/testing/fake-browser`의 `fakeBrowser`로 대신하고, 번역 엔진은 `vi.mock("@/translators/registry")`로 막는다.

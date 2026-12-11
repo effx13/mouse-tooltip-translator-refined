@@ -11,6 +11,11 @@ export interface FixtureServer {
   delayMs: number;
   // body of /page.html
   html: string;
+  // files served as /sample.pdf and /sample.epub
+  pdf: Buffer;
+  epub: Buffer;
+  // what the fake LLM answers: the source language, a tab, the translation
+  reply: (text: string) => string;
   close: () => Promise<void>;
 }
 
@@ -40,8 +45,6 @@ const sourceText = (body: ChatRequest) =>
 
 export async function startFixtureServer(): Promise<FixtureServer> {
   const translated: string[] = [];
-  const pdf = buildPdf();
-  const epub = buildEpub();
 
   const server = createServer(async (req, res) => {
     const { pathname } = new URL(req.url ?? "/", "http://localhost");
@@ -53,7 +56,7 @@ export async function startFixtureServer(): Promise<FixtureServer> {
       const text = sourceText(await readJson(req));
       translated.push(text);
       await sleep(fixture.delayMs);
-      const content = `en\t${fakeTranslate(text)}`;
+      const content = fixture.reply(text);
       return send(
         res,
         200,
@@ -65,8 +68,8 @@ export async function startFixtureServer(): Promise<FixtureServer> {
       return send(res, 200, "text/html; charset=utf-8", articleHtml());
     }
     if (pathname === "/page.html") return send(res, 200, "text/html; charset=utf-8", fixture.html);
-    if (pathname === "/sample.pdf") return send(res, 200, "application/pdf", pdf);
-    if (pathname === "/sample.epub") return send(res, 200, "application/epub+zip", epub);
+    if (pathname === "/sample.pdf") return send(res, 200, "application/pdf", fixture.pdf);
+    if (pathname === "/sample.epub") return send(res, 200, "application/epub+zip", fixture.epub);
     return send(res, 404, "text/plain", "not found");
   });
 
@@ -81,6 +84,9 @@ export async function startFixtureServer(): Promise<FixtureServer> {
     translated,
     delayMs: 0,
     html: "",
+    pdf: buildPdf(),
+    epub: buildEpub(),
+    reply: (text) => `en\t${fakeTranslate(text)}`,
     close: () =>
       new Promise((resolve) => {
         server.closeAllConnections();
