@@ -48,7 +48,15 @@ export default defineConfig({
       omnibox: { keyword: "/" },
       options_ui: firefox ? { page: "popup.html" } : { page: "popup.html", open_in_tab: true },
       ...(firefox && {
-        browser_specific_settings: { gecko: { id: "mouse-tooltip-translator-refined@effx13" } },
+        browser_specific_settings: {
+          gecko: {
+            id: "mouse-tooltip-translator-refined@effx13",
+            // the first version with data_collection_permissions
+            strict_min_version: "140.0",
+            // text is sent to the translation engines
+            data_collection_permissions: { required: ["websiteContent"] },
+          },
+        },
       }),
     };
   },
