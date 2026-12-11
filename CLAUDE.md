@@ -21,7 +21,7 @@ pnpm typecheck        # svelte-check (TS 포함)
 - 확장 로드는 **빌드 결과 폴더**(`.output/chrome-mv3`, `.output/firefox-mv2`)를 "Load unpacked"로 한다.
 - 코드 변경 후 `pnpm build`, `pnpm lint`, `pnpm typecheck`, `pnpm test`가 통과하는지 확인한다.
 - 처음 한 번 `pnpm exec playwright install chromium`이 필요하다.
-- 버전은 `package.json`의 `version`이다(매니페스트에 그대로 들어감). release 워크플로는 태그 버전으로 덮어써서 빌드한다.
+- 버전은 `package.json`의 `version`이다(매니페스트에 그대로 들어감). 버전과 `CHANGELOG.md`는 changesets가 관리하니 직접 고치지 않는다. 사용자가 알아챌 변경에는 `pnpm changeset`으로 changeset을 추가한다. 배포 절차는 `docs/releasing.md`에 있다.
 
 ## 저장소 구조
 
@@ -43,7 +43,7 @@ pnpm typecheck        # svelte-check (TS 포함)
 - `src/assets/app.css`: Tailwind 진입점. `@source`가 `components/`와 `entrypoints/**/*.svelte`만 스캔하니, Tailwind 클래스를 다른 곳(TS 파일 등)에 쓰면 `@source`를 추가해야 한다.
 - `public/`: `_locales`만 있다(en, ko, ja, zh_CN, zh_TW, es, fr, de, pt_BR, ru 10개). 서드파티 코드는 저장소에 복사하지 않고 npm 패키지로 쓴다.
 - `src/assets/icon.svg`: 확장 아이콘 원본. `@wxt-dev/auto-icons`가 빌드 때 `icons/<size>.png`를 만든다.
-- `docs/`: `intro.md`(설치 시 열리는 사용법), `privacy.md`, `screenshots/`(`pnpm screenshots`로 생성).
+- `docs/`: `intro.md`(설치 시 열리는 사용법), `privacy.md`, `releasing.md`(배포 절차), `store-listing.md`(스토어 문구), `screenshots/`(`pnpm screenshots`로 생성).
 - `scripts/`: `insertLocale.py`(로케일 키 관리, 확장 이름/설명 `appName`/`appDesc` 포함), `screenshots.ts`.
 
 ## 테스트

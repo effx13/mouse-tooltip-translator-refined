@@ -1,0 +1,38 @@
+name: Bug report
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead? Screenshots help.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Page
+      description: Address of the page where it happens, if it's public.
+      placeholder: https://example.com/article
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      description: Shown on the About page of the settings.
+      placeholder: 1.1.0
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: Chrome 150 on Windows 11
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Translation engine
+      description: If the problem is a missing or wrong translation.
+      placeholder: Google

@@ -1,5 +1,9 @@
 # Mouse Tooltip Translator Refined
 
+[![Release](https://img.shields.io/github/v/release/effx13/mouse-tooltip-translator-refined)](https://github.com/effx13/mouse-tooltip-translator-refined/releases/latest)
+[![CI](https://github.com/effx13/mouse-tooltip-translator-refined/actions/workflows/release.yml/badge.svg)](https://github.com/effx13/mouse-tooltip-translator-refined/actions/workflows/release.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Hover or select text on any page to see its translation in a tooltip.
 
 > An independent fork of [Mouse Tooltip Translator](https://github.com/ttop32/MouseTooltipTranslator) by ttop32, rewritten from scratch with WXT, Svelte 5 and TypeScript. It is not affiliated with or endorsed by the original project.
@@ -47,6 +51,8 @@ pnpm screenshots      # regenerate docs/screenshots
 ```
 
 Load `.output/chrome-mv3` from `chrome://extensions` with Developer mode on.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute. Report security problems [privately](SECURITY.md).
 
 ## Credits
 

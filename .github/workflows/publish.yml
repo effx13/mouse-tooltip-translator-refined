@@ -1,0 +1,72 @@
+name: Publish to stores
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release to publish, such as v1.1.0 (empty = latest)
+        type: string
+      chrome:
+        description: Chrome Web Store
+        type: boolean
+        default: true
+      firefox:
+        description: Firefox Add-ons
+        type: boolean
+        default: true
+      edge:
+        description: Edge Add-ons
+        type: boolean
+        default: false
+      dry-run:
+        description: Only check the credentials
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Download the release
+        run: gh release download ${TAG:+"$TAG"} --pattern '*.zip' --dir release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+
+      - name: Submit
+        run: |
+          if [ "$CHROME" = true ]; then export CHROME_ZIP=$(ls release/*-chrome.zip); fi
+          if [ "$EDGE" = true ]; then export EDGE_ZIP=$(ls release/*-chrome.zip); fi
+          if [ "$FIREFOX" = true ]; then
+            export FIREFOX_ZIP=$(ls release/*-firefox.zip)
+            export FIREFOX_SOURCES_ZIP=$(ls release/*-sources.zip)
+          fi
+          pnpm wxt submit
+        env:
+          CHROME: ${{ inputs.chrome }}
+          FIREFOX: ${{ inputs.firefox }}
+          EDGE: ${{ inputs.edge }}
+          DRY_RUN: ${{ inputs.dry-run }}
+          CHROME_API_VERSION: v2
+          CHROME_EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}
+          CHROME_PUBLISHER_ID: ${{ secrets.CHROME_PUBLISHER_ID }}
+          CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL: ${{ secrets.CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL }}
+          CHROME_SERVICE_ACCOUNT_PRIVATE_KEY: ${{ secrets.CHROME_SERVICE_ACCOUNT_PRIVATE_KEY }}
+          FIREFOX_EXTENSION_ID: mouse-tooltip-translator-refined@effx13
+          FIREFOX_COMPATIBILITY: firefox
+          FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
+          FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}
+          EDGE_PRODUCT_ID: ${{ secrets.EDGE_PRODUCT_ID }}
+          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
