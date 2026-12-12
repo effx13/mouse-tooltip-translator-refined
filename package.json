@@ -30,7 +30,7 @@
     "entities": "^9.0.0",
     "es-toolkit": "^1.53.1",
     "foliate-js": "^1.0.1",
-    "ky": "^1.0.1",
+    "ky": "^2.2.0",
     "pdfjs-dist": "^6.5.438",
     "simple-icons": "^16.36.0",
     "svelte-sonner": "^1.2.2",
