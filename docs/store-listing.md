@@ -21,6 +21,8 @@ Hover or select text to translate it in a tooltip. Also works in PDF and ebook f
 
 ## Description
 
+Chrome Web Store rejects descriptions that list other products' names (keyword spam), so the engines are not named here.
+
 Translate any text on the web by pointing at it.
 
 Hover over a word, a sentence or a paragraph, or select what you want, and the translation shows up in a small tooltip right next to it. Nothing else on the page changes.
@@ -30,10 +32,10 @@ Features
 - Translate what you type in a text field with one key
 - Translate a whole page with a shortcut
 - Built-in PDF viewer and ebook reader (EPUB, MOBI, FB2, CBZ) with the same tooltips
-- Google, Bing and Yandex with no setup; DeepL, Papago, LibreTranslate or any OpenAI-compatible LLM with your own key or server
-- Use your own API keys, and let engines fall back to the next one in your order
+- Several translation engines that work with no setup, plus engines you can connect with your own API key, your own server or an AI model
+- If one engine fails, the next one in your order takes over
 - Per-site target language, site and language exclusions, keyboard shortcuts
-- Available in English, Korean, Japanese, Chinese, Spanish, French, German, Portuguese and Russian
+- The settings screen is available in 9 languages
 
 About this extension
 This is an independent fork of Mouse Tooltip Translator by ttop32, rewritten from scratch. It is not affiliated with or endorsed by the original project. Source code: https://github.com/effx13/mouse-tooltip-translator-refined
@@ -52,10 +54,10 @@ The text you translate is sent only to the translation engines you enable. Setti
 - 입력창에 쓴 글을 키 하나로 번역
 - 단축키로 페이지 전체 번역
 - 같은 툴팁이 동작하는 내장 PDF 뷰어와 이북 리더(EPUB, MOBI, FB2, CBZ)
-- Google, Bing, Yandex는 설정 없이 바로 사용, DeepL, 파파고, LibreTranslate, OpenAI 호환 LLM은 직접 준비한 API 키나 서버로 사용
-- 직접 발급한 API 키 사용, 정한 순서대로 다음 엔진으로 자동 전환
+- 설정 없이 바로 쓰는 번역 엔진 여러 개, 직접 발급한 API 키나 서버, AI 모델로 연결하는 엔진도 지원
+- 엔진 하나가 실패하면 정한 순서대로 다음 엔진이 대신 번역
 - 사이트별 번역 언어, 사이트·언어 제외, 단축키
-- 영어, 한국어, 일본어, 중국어, 스페인어, 프랑스어, 독일어, 포르투갈어, 러시아어 지원
+- 설정 화면은 9개 언어로 제공
 
 이 확장에 대해
 ttop32의 Mouse Tooltip Translator를 기반으로 처음부터 다시 만든 독립 포크입니다. 원작 프로젝트와는 관련이 없으며 원작자의 보증을 받지 않았습니다. 소스 코드: https://github.com/effx13/mouse-tooltip-translator-refined
