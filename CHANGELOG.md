@@ -1,5 +1,11 @@
 # mouse-tooltip-translator-refined
 
+## 1.1.1
+
+### Patch Changes
+
+- [`b56af15`](https://github.com/effx13/mouse-tooltip-translator-refined/commit/b56af15467e9ee1d17bfdc7f4e597573fd073d25) Thanks [@effx13](https://github.com/effx13)! - PDF viewer: highlights and tooltips line up with the text when the extension is set to Korean, Japanese or Chinese.
+
 ## 1.1.0
 
 ### Minor Changes
